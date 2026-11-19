@@ -1,0 +1,90 @@
+{
+  "_about": "Rubik-size cube (57 mm, 0.09 kg), grasped from the side. Cylinder coordinates around the vertical axis through the cube centre in the WORLD: theta 0 deg = right (+x), 90 = back (+y), -90 = front (-y); h = 0 bottom .. 1 top. The human contacts are only a reference (shown with --show-human).",
+  "object": "rubik",
+  "handle_to": null,
+  "palm": {
+    "theta": 0.0,
+    "h": 0.5
+  },
+  "contacts": {
+    "thumb": {
+      "theta": -80.0,
+      "h": 0.55
+    },
+    "index": {
+      "theta": 95.0,
+      "h": 0.65
+    },
+    "middle": {
+      "theta": 100.0,
+      "h": 0.5
+    },
+    "ring": {
+      "theta": 105.0,
+      "h": 0.35
+    },
+    "pinky": {
+      "theta": 110.0,
+      "h": 0.22
+    }
+  },
+  "approach_dir": [
+    -1.0,
+    0.0,
+    0.0
+  ],
+  "grasp_types": {
+    "power": [
+      "palm",
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "five_finger": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "tripod": [
+      "thumb",
+      "index",
+      "middle"
+    ]
+  },
+  "region": {
+    "_about": "contacts only on the four side faces, 8-92 % of the height (not the top or bottom face)",
+    "h_min": 0.08,
+    "h_max": 0.92,
+    "outer_only": true,
+    "hard": false
+  },
+  "natural": {
+    "_about": "a low object (57 mm): the Inspire hand is 8 cm wide and its opposed thumb sits ~9 cm in front of the palm, so grasps from straight above put the thumb into the table and level grasps with the index on top put index / middle above the cube; the hand may also be turned over (thumb down). Never relaxed automatically.",
+    "rolls": [
+      -30.0,
+      0.0,
+      30.0,
+      150.0,
+      180.0,
+      -150.0
+    ],
+    "tilts": [
+      0.0,
+      30.0,
+      60.0
+    ],
+    "hs": [
+      0.5,
+      0.7
+    ],
+    "theta_range_deg": [
+      -120,
+      60
+    ],
+    "anchor": "ray"
+  }
+}

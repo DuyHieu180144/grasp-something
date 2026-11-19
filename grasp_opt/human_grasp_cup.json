@@ -1,0 +1,74 @@
+{
+  "_about": "Small straight cup (no handle), grasped from the side. Cylinder coordinates around the cup axis in the WORLD: theta 0 deg = right (+x), 90 = back (+y), -90 = front (-y); h = 0 bottom .. 1 top. The human contacts are only a reference (shown with --show-human); the search does not try to copy them.",
+  "object": "cup_small",
+  "handle_to": null,
+  "palm": {
+    "theta": 0.0,
+    "h": 0.5
+  },
+  "contacts": {
+    "thumb": {
+      "theta": -80.0,
+      "h": 0.55
+    },
+    "index": {
+      "theta": 95.0,
+      "h": 0.65
+    },
+    "middle": {
+      "theta": 100.0,
+      "h": 0.5
+    },
+    "ring": {
+      "theta": 105.0,
+      "h": 0.35
+    },
+    "pinky": {
+      "theta": 110.0,
+      "h": 0.22
+    }
+  },
+  "approach_dir": [
+    -1.0,
+    0.0,
+    0.0
+  ],
+  "grasp_types": {
+    "power": [
+      "palm",
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "five_finger": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "tripod": [
+      "thumb",
+      "index",
+      "middle"
+    ]
+  },
+  "region": {
+    "_about": "contacts only on the side wall, between 15 % and 85 % of the height (not the top, not the bottom edge)",
+    "h_min": 0.15,
+    "h_max": 0.85,
+    "outer_only": true,
+    "hard": true
+  },
+  "natural": {
+    "_about": "side grasps only: the palm faces the cup within these limits; never relaxed automatically",
+    "max_tilt_deg": 30,
+    "max_roll_deg": 45,
+    "theta_range_deg": [
+      -120,
+      60
+    ]
+  }
+}

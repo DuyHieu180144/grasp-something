@@ -1,0 +1,23 @@
+{
+  "_about": "Default grasp rules for any object (run_demo_grasp.py --object <name>). No human reference: any solid grasp that respects the rules is fine. A copy with the object name is written to results_<name>/template_used.json; put an objects/<name>/grasp.json to override it for one object.",
+  "object": null,
+  "handle_to": null,
+  "mode": "auto",
+  "_mode": "auto = by size (wrap = palm + thumb + index ... for objects the hand can close around, pinch = fingertips for small ones; demo_grasp.WRAP_D_MIN / WRAP_D_MAX / WRAP_L_MIN); 'wrap' or 'pinch' forces one",
+  "region": {
+    "_about": "contacts only on the outside: side wall (surface normal pointing away from the vertical axis) or the top face / rim, never inside a cavity. Which HEIGHT is preferred is not a rule here: the search tries the middle of the object first, then moves up / down band by band (run_demo_grasp.N_BANDS); the rim / top is the last resort.",
+    "h_min": 0.0,
+    "h_max": 1.0,
+    "outer_only": true,
+    "allow_rim": true,
+    "allow_top": true,
+    "hard": false
+  },
+  "natural": {
+    "_about": "right hand: the palm goes round the object on its right-hand side (theta -90 = front, 0 = right, 90 = back), tilted from level to straight down, turned at most 90 deg about the palm normal; never palm up, never coming from the left (demo_grasp.wrist_ok / approach_dirs). Never relaxed automatically.",
+    "theta_range_deg": [-90, 90],
+    "rolls": [-90.0, -45.0, 0.0, 45.0, 90.0],
+    "tilts": [0.0, 30.0, 60.0, 90.0],
+    "anchor": "ray"
+  }
+}

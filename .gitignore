@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+MUJOCO_LOG.TXT
+
+# regenerated automatically on first run of an object (~40 MB each)
+grasp_opt/objects/*/sdf_cache.npz
+
+# run outputs (plans, GIFs, images)
+grasp_opt/results/
+grasp_opt/results_*/

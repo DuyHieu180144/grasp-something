@@ -1,0 +1,68 @@
+{
+  "_about": "Hand-written human grasp of the mug (stand-in for what the video pipeline will produce). Cylinder coordinates around the mug axis in the WORLD: theta 0 deg = right (+x), 90 = back (+y), -90 = front (-y); h = 0 bottom .. 1 rim. Right hand on the right side of the mug, palm facing it, index on top, fingers wrapped round the back, thumb in front.",
+  "object": "mug",
+  "handle_to": [
+    -1.0,
+    0.0
+  ],
+  "palm": {
+    "theta": 0.0,
+    "h": 0.5
+  },
+  "contacts": {
+    "thumb": {
+      "theta": -80.0,
+      "h": 0.6
+    },
+    "index": {
+      "theta": 95.0,
+      "h": 0.68
+    },
+    "middle": {
+      "theta": 100.0,
+      "h": 0.54
+    },
+    "ring": {
+      "theta": 105.0,
+      "h": 0.4
+    },
+    "pinky": {
+      "theta": 110.0,
+      "h": 0.27
+    }
+  },
+  "approach_dir": [
+    -1.0,
+    0.0,
+    0.0
+  ],
+  "grasp_types": {
+    "power": [
+      "palm",
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "five_finger": [
+      "thumb",
+      "index",
+      "middle",
+      "ring",
+      "pinky"
+    ],
+    "tripod": [
+      "thumb",
+      "index",
+      "middle"
+    ]
+  },
+  "region": {
+    "_about": "contacts only on the OUTER wall of the mug, between 10 % and 95 % of its height (not the rim lip, not inside)",
+    "h_min": 0.1,
+    "h_max": 0.95,
+    "outer_only": true,
+    "hard": true
+  }
+}

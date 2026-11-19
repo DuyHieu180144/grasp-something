@@ -1,0 +1,16 @@
+{
+ "mass": 0.15,
+ "rgba": [
+  0.75,
+  0.75,
+  0.8,
+  1.0
+ ],
+ "size": [
+  0.103885,
+  0.103869,
+  0.04499995999999995
+ ],
+ "height": 0.04499995999999995,
+ "source": "../assets/robots/arms/iiwa7/meshes/collision/link_7.obj"
+}

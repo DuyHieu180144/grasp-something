@@ -1,0 +1,16 @@
+{
+ "mass": 0.15,
+ "rgba": [
+  0.75,
+  0.75,
+  0.8,
+  1.0
+ ],
+ "size": [
+  0.021334,
+  0.045186000000000004,
+  0.014293
+ ],
+ "height": 0.014293,
+ "source": "../assets/robots/hands/inspire_hand/meshes/collision/left_index_proximal.obj"
+}

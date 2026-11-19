@@ -1,0 +1,11 @@
+# grasp-something — Python 3.11 (tested 3.11.18, Ubuntu 24.04)
+# Versions = what the planner was developed/tested with (dex-retargeting/.venv, 2026-11-19).
+mujoco==4.0.0
+numpy==2.4.6
+scipy==1.17.1
+pillow==13.0.0          # GIF / PNG outputs
+coacd==1.0.14           # only add_object.py (convex decomposition of new meshes)
+
+# torch: CPU build is enough (grasp_optimizer / demo_grasp run on CPU)
+#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.15.0
