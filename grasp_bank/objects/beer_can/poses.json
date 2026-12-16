@@ -1,0 +1,41 @@
+{
+ "symmetry": [
+  "xoay tự do quanh trục [-0.0, -0.0, -1.0]",
+  "xoay 180° quanh trục [1.0, 0.0, 0.0] (bậc 2)"
+ ],
+ "n_found": 2,
+ "n_dropped_over_max": 0,
+ "note": "Sửa tay được: 'name' (tên hiển thị), 'use': false để bỏ tư thế khỏi ngân hàng. id giữ nguyên.",
+ "poses": [
+  {
+   "id": 0,
+   "name": "nằm",
+   "use": true,
+   "down": [
+    0.555568,
+    0.831471,
+    0.0
+   ],
+   "prob": 0.8708,
+   "tilt_deg": 3.8,
+   "com_height_mm": 32.4,
+   "rolls_freely": true,
+   "faces_merged": 48
+  },
+  {
+   "id": 1,
+   "name": "đứng",
+   "use": true,
+   "down": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "prob": 0.1293,
+   "tilt_deg": 29.4,
+   "com_height_mm": 57.5,
+   "rolls_freely": false,
+   "faces_merged": 2
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "symmetry": [
+  "xoay 90° quanh trục [1.0, 0.0, 0.0] (bậc 4)",
+  "xoay 90° quanh trục [-0.0, -0.0, -1.0] (bậc 4)",
+  "xoay 90° quanh trục [0.0, -1.0, 0.0] (bậc 4)"
+ ],
+ "n_found": 1,
+ "n_dropped_over_max": 0,
+ "note": "Sửa tay được: 'name' (tên hiển thị), 'use': false để bỏ tư thế khỏi ngân hàng. id giữ nguyên.",
+ "poses": [
+  {
+   "id": 0,
+   "name": "mặt bất kỳ",
+   "use": true,
+   "down": [
+    0.0,
+    -0.0,
+    -1.0
+   ],
+   "prob": 1.0,
+   "tilt_deg": 45.0,
+   "com_height_mm": 35.0,
+   "rolls_freely": false,
+   "faces_merged": 6
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+Source: https://github.com/unitreerobotics/unitree_ros/tree/157ff950351e5f535e03c5d85a16b7d594b3dbcc/robots/h1_2_description
+Downloaded 2026-11-22. Only the files used by h1_2.urdf / h1_2.xml (Inspire-hand version). License: BSD-3-Clause (LICENSE, from unitree_ros).

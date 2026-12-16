@@ -1,0 +1,21 @@
+{
+ "mass": 0.12,
+ "rgba": [
+  1.0,
+  0.92,
+  0.55,
+  1.0
+ ],
+ "size": [
+  0.07,
+  0.07,
+  0.07
+ ],
+ "height": 0.07,
+ "source": "../../../grasp_opt/objects/rubik",
+ "symmetry": [
+  "xoay 90° quanh trục [1.0, 0.0, 0.0] (bậc 4)",
+  "xoay 90° quanh trục [-0.0, -0.0, -1.0] (bậc 4)",
+  "xoay 90° quanh trục [0.0, -1.0, 0.0] (bậc 4)"
+ ]
+}

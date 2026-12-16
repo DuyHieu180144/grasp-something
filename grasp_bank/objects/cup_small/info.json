@@ -1,0 +1,16 @@
+{
+ "mass": 0.2,
+ "rgba": [
+  0.85,
+  0.85,
+  0.9,
+  1.0
+ ],
+ "diameter": 0.06,
+ "height": 0.1,
+ "source": "../../../grasp_opt/objects/cup_small",
+ "symmetry": [
+  "xoay tự do quanh trục [-0.0, 0.0, -1.0]",
+  "xoay 180° quanh trục [0.0, 1.0, 0.0] (bậc 2)"
+ ]
+}

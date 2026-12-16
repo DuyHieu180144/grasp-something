@@ -1,0 +1,14 @@
+{
+ "source": "../../../grasp_opt/objects/mug",
+ "mass": 0.35,
+ "material": "ceramic",
+ "rgba": [
+  0.8,
+  0.8,
+  0.85,
+  1.0
+ ],
+ "symmetry": [
+  "không đối xứng"
+ ]
+}

@@ -1,63 +1,54 @@
 # grasp-something
 
-Lập kế hoạch cầm–nắm cho tay robot **Inspire** (thả nổi, có trọng lực) trong MuJoCo:
-nhặt vật ở A, nhấc 5 cm, đặt xuống B = A + 20 cm (+x), kiểm tra bằng mô phỏng vật lý.
+Cầm–nắm và nhặt–đặt vật bằng tay robot trong MuJoCo.
 
-Tách ra từ repo `dex-retargeting` (thư mục cũ `mujoco_models/grasp_opt/`) ngày 2026-11-19.
-**Không phụ thuộc thư viện `dex_retargeting`** khi chạy — chỉ mượn ý tưởng hàm cost kiểu
-dex-retargeting (đã viết lại bằng torch trong `grasp_optimizer.py`).
+## Repo có gì
 
-## Cấu trúc
+| Thư mục | Nội dung |
+|---|---|
+| `grasp_bank/` | Ngân hàng cách cầm cho tay Inspire thả nổi: thêm vật → dựng bank → xem lại (CPU) |
+| `robot_sim/` | H1-2 + tay Inspire, cuRobo lập kế hoạch tay máy, nhặt–đặt tương tác (cần GPU) |
+| `box_sort/` | Robot STAR1 lật hộp (flick / flip) trên bàn |
+| `grasp_opt/` | Planner cũ: tay thả nổi nhặt vật ở A, đặt ở B |
+| `hands/` | Model tay Inspire (MJCF + mesh) |
+| `assets/` | URDF/mesh robot (bản copy dex-urdf, H1-2, STAR1) |
 
-```
-grasp-something/
-├── grasp_opt/                 # mã nguồn planner (chạy từ trong thư mục này)
-│   ├── scene.py               # cảnh MuJoCo + phép thử vật lý (approach/close/lift/carry/place)
-│   ├── grasp_optimizer.py     # FK torch của tay Inspire, ObjectField (SDF), cost kiểu dex-retargeting
-│   ├── demo_grasp.py          # planner chính: lưới tư thế cổ tay → prescreen → kiểm tra MuJoCo
-│   ├── run_demo_grasp.py      # ĐIỂM VÀO chính (--object <tên>, --replay N, --gif, --no-view)
-│   ├── measure_hand.py        # đo tay Inspire → ngưỡng nắm / nhón (WRAP_D_MIN/MAX, WRAP_L_MIN)
-│   ├── run_grasp_opt.py       # pipeline tối ưu cũ (mug) + --check-fk
-│   ├── add_object.py          # thêm vật từ .obj (CoACD, khối lượng, thả thử tìm tư thế đứng yên)
-│   ├── make_cylinder.py, make_box.py   # sinh vật đơn giản
-│   ├── grasp_default.json     # luật cầm mặc định; objects/<tên>/grasp.json để ghi đè
-│   ├── human_grasp_*.json     # template cầm theo demo (mug, cup, rubik)
-│   ├── objects/               # các vật đã chuẩn bị (mug GSO, cup_small, link2, rubik, test…)
-│   └── results*/              # kết quả các lần chạy (không đưa lên git)
-├── hands/
-│   ├── hand_models.py         # loader MjSpec tay Inspire (bản rút gọn, không cần dex)
-│   └── inspire/               # inspire_hand_right.xml + meshes (copy từ dex-retargeting)
-└── assets/                    # bản copy của dex-urdf (URDF/mesh tay & tay máy) — nguồn vật mẫu
-```
+Danh sách lệnh đầy đủ: [COMMANDS.md](COMMANDS.md).
 
 ## Cài đặt
 
-Python 3.11. Thư viện: xem `requirements.txt` (mujoco 4.0, numpy, scipy, torch CPU, pillow,
-coacd — coacd chỉ cần cho `add_object.py`).
+Python 3.11, venv `.venv` tạo bằng `uv`. Cần GPU NVIDIA (driver CUDA ≥ 12) cho `robot_sim/`.
 
 ```bash
-cd grasp-something
-python3.11 -m venv .venv
-.venv/bin/pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-.venv/bin/pip install -r requirements.txt
+uv venv --python 3.11 .venv
+source .venv/bin/activate
+git clone https://github.com/NVlabs/curobo ../curobo
+(cd ../curobo && uv pip install ".[cu13-torch]")   # cuRobo + torch CUDA
+uv pip install -r requirements.txt
 ```
 
-Tạm thời có thể dùng luôn venv cũ: `../dex-retargeting/.venv/bin/python` (đã có đủ thư viện).
+Không cài lại `torch` từ PyPI (sẽ đè mất bản CUDA của cuRobo).
 
-Kiểm tra nhanh:
+Kiểm tra:
 
 ```bash
-cd grasp_opt
-python run_grasp_opt.py --check-fk                    # FK torch == MuJoCo (sai số ~1e-15)
-python run_demo_grasp.py --object cup_small --no-view
+python -c "import torch; print(torch.cuda.is_available())"
+python robot_sim/h1_2_inspire.py --check
 ```
 
-Lần đầu chạy một vật sẽ tự tạo `objects/<tên>/sdf_cache.npz` (vài giây đến ~25 s).
+## Chạy
 
-## Ghi chú
+```bash
+# Ngân hàng cách cầm
+python grasp_bank/build_bank.py beer_can          # dựng bank (~9 phút)
+python grasp_bank/view_bank.py beer_can           # xem bank
 
-- `assets/` là bản copy của [dex-urdf](https://github.com/dexsuite/dex-urdf) (xem `assets/LICENSE`).
-  Đường dẫn `source` trong `objects/*/info.json` được lưu **tương đối** so với `grasp_opt/`.
-- Tay Inspire: chỉ có tay phải.
-- Nếu đẩy lên git: `objects/` ~2 MB sau khi bỏ `sdf_cache.npz`; `assets/` ~200 MB
-  (cân nhắc git LFS hoặc chỉ giữ các mesh đang dùng).
+# Nhặt–đặt với H1-2 (kéo "bóng" đích trong viewer)
+python robot_sim/pick_place.py --object beer_can
+
+# STAR1 lật hộp
+python box_sort/run_flip.py --seed 3
+
+# Planner cũ (chạy trong grasp_opt/)
+cd grasp_opt && python run_demo_grasp.py --object cup_small
+```

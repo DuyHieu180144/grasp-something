@@ -1,0 +1,3 @@
+[submodule "assets/robots/star1"]
+	path = assets/robots/star1
+	url = https://github.com/roboterax/models.git

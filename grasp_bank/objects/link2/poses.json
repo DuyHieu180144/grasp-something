@@ -1,0 +1,40 @@
+{
+ "symmetry": [
+  "không đối xứng"
+ ],
+ "n_found": 2,
+ "n_dropped_over_max": 0,
+ "note": "Sửa tay được: 'name' (tên hiển thị), 'use': false để bỏ tư thế khỏi ngân hàng. id giữ nguyên.",
+ "poses": [
+  {
+   "id": 0,
+   "name": "đứng",
+   "use": true,
+   "down": [
+    -0.000552,
+    -0.000391,
+    -1.0
+   ],
+   "prob": 0.4158,
+   "tilt_deg": 16.5,
+   "com_height_mm": 48.1,
+   "rolls_freely": false,
+   "faces_merged": 1
+  },
+  {
+   "id": 1,
+   "name": "úp ngược",
+   "use": true,
+   "down": [
+    0.046717,
+    -0.0104,
+    0.998854
+   ],
+   "prob": 0.3907,
+   "tilt_deg": 8.3,
+   "com_height_mm": 48.3,
+   "rolls_freely": false,
+   "faces_merged": 1
+  }
+ ]
+}

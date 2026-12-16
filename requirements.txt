@@ -1,11 +1,18 @@
-# grasp-something — Python 3.11 (tested 3.11.18, Ubuntu 24.04)
-# Versions = what the planner was developed/tested with (dex-retargeting/.venv, 2026-11-19).
+# grasp-something — Python 3.11 (tested 3.11.18, Ubuntu 24.04), repo venv .venv made with uv (2026-11-23)
+#
+# 1. cuRobo (cuRoboV2) from source, with PyTorch for CUDA 13.  This also installs
+#    torch 2.14.1+cu130, nvidia-curobo 0.9.0.post1.dev30, warp-lang 1.19.0, pyyaml:
+#      uv venv --python 3.11 .venv && source .venv/bin/activate
+#      git clone https://github.com/NVlabs/curobo ../curobo      # tested at commit 163e335
+#      (cd ../curobo && uv pip install ".[cu13-torch]")
+#    Needs an NVIDIA driver with CUDA >= 12 (no CUDA toolkit / nvcc).  Used by robot_sim/ (IK, planning).
+# 2. then:  uv pip install -r requirements.txt
+#
+# Do not pin torch here: a torch from PyPI would replace cuRobo's CUDA build.
+# grasp_opt/ and grasp_bank/ alone run their torch code on the CPU (a CPU torch is enough for them).
 mujoco==4.0.0
 numpy==2.4.6
 scipy==1.17.1
 pillow==13.0.0          # GIF / PNG outputs
 coacd==1.0.14           # only add_object.py (convex decomposition of new meshes)
-
-# torch: CPU build is enough (grasp_optimizer / demo_grasp run on CPU)
-#   pip install torch==2.15.0 --index-url https://download.pytorch.org/whl/cpu
-torch==2.15.0
+pyyaml==6.0.4           # robot_sim/curobo_cfg (also comes with cuRobo)

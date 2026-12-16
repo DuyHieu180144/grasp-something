@@ -9,3 +9,17 @@ grasp_opt/objects/*/sdf_cache.npz
 # run outputs (plans, GIFs, images)
 grasp_opt/results/
 grasp_opt/results_*/
+
+# grasp_bank: SDF caches (regenerated in a few seconds, 20-50 MB each)
+grasp_bank/bank/*/cache/
+
+# robot_sim: reach maps (made on the first start of pick_place.py)
+robot_sim/cache/
+
+# box_sort: run outputs and caches
+box_sort/out/
+box_sort/cache/
+
+# recordings, stray files
+*.webm
+grasp_bank/0
